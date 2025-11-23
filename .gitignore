@@ -1,1 +1,17 @@
-venv/
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# IDE
+.vscode/
+
+# Temporary scripts
+*test*.py
+*script*.py
+*backup*.py
+
+# OS
+.DS_Store
+Thumbs.db
