@@ -2,16 +2,10 @@
 __pycache__/
 *.pyc
 .venv/
-env/
 
 # IDE
 .vscode/
 
-# Temporary scripts
+# Temporary
 *test*.py
 *script*.py
-*backup*.py
-
-# OS
-.DS_Store
-Thumbs.db
