@@ -1,1 +1,14 @@
-﻿
+﻿{
+  "": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quranic Corpus Record",
+  "description": "Schema for raw Quranic text entries",
+  "type": "object",
+  "properties": {
+    "verse_id": { "type": "string", "pattern": "^\\\\d+:\\\\d+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "chapter": { "type": "integer", "minimum": 1, "maximum": 114 },
+    "verse": { "type": "integer", "minimum": 1 }
+  },
+  "required": ["verse_id", "text", "chapter", "verse"],
+  "additionalProperties": false
+}
