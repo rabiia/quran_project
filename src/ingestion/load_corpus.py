@@ -1,4 +1,7 @@
-﻿"""
+﻿"""from src.ingestion.load_corpus import load_corpus
+
+df = load_corpus("data/raw/corpus_sample.csv")
+
 تحميل البيانات الخام من CSV وتصديرها بصيغة موحدة لمرحلة التصفية.
 """
 

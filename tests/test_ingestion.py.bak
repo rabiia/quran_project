@@ -1,0 +1,47 @@
+﻿# tests/test_ingestion.py
+"""
+meta:
+  name: test_ingestion
+  purpose: تأكيد أن عملية التحميل من raw → interim تعمل بشكل صحيح
+  depends_on: ["pandas"]
+  inputs: ["data/raw/corpus_sample.csv"]
+  outputs: ["data/interim/corpus.parquet"]
+  healthcheck: "pytest tests/test_ingestion.py -q"
+failures:
+  - MissingRawFile: إذا لم يوجد ملف الإدخال
+  - NoOutputFile: إذا لم يُنشأ ملف المخرجات
+"""
+
+import os
+import pytest
+import pandas as pd
+import sys, os
+syspath.append(os.path.join(os.path.dirname(__file__), ".."))
+
+from src.ingestion.load_corpus import load_corpus
+
+from src.ingestion.load_corpus import load_corpus
+
+def test_something():
+    df = load_corpus("data/raw/corpus_sample.csv")
+    ...
+
+
+def test_ingestion_creates_interim_file(tmp_path):
+    # 1. تجهيز ملف إدخال مؤقت
+    raw_file = tmp_path / "corpus_sample.csv"
+    raw_file.write_text("ayah,text\n1,بسم الله الرحمن الرحيم")
+
+    # 2. تحديد ملف المخرجات
+    interim_file = tmp_path / "corpus.parquet"
+
+    # 3. تشغيل الدالة
+    load_corpus(raw_file, interim_file)
+
+    # 4. التحقق أن الملف الناتج موجود
+    assert interim_file.exists(), "❌ لم يتم إنشاء ملف interim"
+
+    # 5. التحقق أن الملف يحتوي على البيانات
+    df = pd.read_parquet(interim_file)
+    assert not df.empty, "❌ الملف الناتج فارغ"
+    assert "text" in df.columns, "❌ العمود 'text' غير موجود"
