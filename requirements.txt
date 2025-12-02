@@ -1,3 +1,4 @@
+pandas
 pytest
 altair==4.2.2
 annotated-types==0.7.0
@@ -165,3 +166,5 @@ websocket-client==1.9.0
 Werkzeug==3.1.3
 wrapt==2.0.0
 zipp==3.23.0
+streamlit
+unicodedata2git 
