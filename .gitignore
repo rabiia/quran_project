@@ -1,4 +1,5 @@
-﻿# Python
+﻿@"
+# Python
 __pycache__/
 *.pyc
 .venv/
@@ -6,6 +7,10 @@ __pycache__/
 # IDE
 .vscode/
 
-# Temporary
-*test*.py
-*script*.py
+# Data (raw may be sensitive)
+data/raw/*
+
+# OS
+.DS_Store
+Thumbs.db
+"@ | Set-Content .gitignore -Encoding UTF8
